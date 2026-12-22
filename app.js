@@ -131,8 +131,14 @@ async function scanLoop() {
   try {
     const codes=await detector.detect($("video"));
     if(codes.length && codes[0].rawValue) {
+      // Una captura por pulsación: evita lecturas repetidas automáticas.
+      scanning=false;
+      if(stream) stream.getTracks().forEach(t=>t.stop());
+      stream=null;
+      $("video").srcObject=null;
+      $("scannerPanel").classList.add("hidden");
       await checkCode(codes[0].rawValue);
-      await new Promise(r=>setTimeout(r,1300));
+      return;
     }
   } catch(e) { /* continúa intentando leer */ }
   if(scanning) requestAnimationFrame(scanLoop);
