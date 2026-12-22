@@ -1,0 +1,9 @@
+{
+  "name": "Control de ingreso QR",
+  "short_name": "Control QR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f4f8",
+  "theme_color": "#163a63",
+  "description": "Verificación offline de invitaciones para acto de egreso"
+}

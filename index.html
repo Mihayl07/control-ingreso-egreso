@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#163a63">
+  <title>Control de ingreso QR</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">🎓</div>
+      <h1>Control de ingreso</h1>
+      <p>Acto de egreso · Verificación sin conexión</p>
+      <span id="connection" class="pill">Comprobando conexión…</span>
+    </header>
+
+    <section class="panel">
+      <h2>Preparar el control</h2>
+      <p id="summary">Primero importa el archivo autorizaciones.json generado en Windows.</p>
+      <label class="file-label" for="importFile">Cargar autorizaciones</label>
+      <input id="importFile" type="file" accept=".json,application/json">
+      <button id="startScan" class="primary" disabled>Iniciar escáner</button>
+    </section>
+
+    <section id="scannerPanel" class="panel hidden">
+      <h2>Escanear invitación</h2>
+      <video id="video" playsinline muted></video>
+      <p id="cameraHint" class="muted">Coloca el QR dentro de la cámara.</p>
+      <button id="stopScan" class="secondary">Detener cámara</button>
+      <details>
+        <summary>Ingresar código manualmente</summary>
+        <input id="manualToken" type="text" placeholder="Pegar código del QR" autocomplete="off">
+        <button id="manualCheck" class="secondary">Verificar código</button>
+      </details>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite"></section>
+
+    <section class="panel small">
+      <div class="stats">
+        <div><strong id="usedCount">0</strong><span>Ingresos autorizados</span></div>
+        <div><strong id="pendingCount">0</strong><span>Invitaciones pendientes</span></div>
+      </div>
+      <p class="muted">El registro se guarda en este teléfono. No borres los datos del navegador ni desinstales la aplicación durante el acto.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
